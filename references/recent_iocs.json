@@ -1,0 +1,103 @@
+{
+  "_schema": {
+    "description": "Lista di pacchetti npm noti come compromessi (IOC). Aggiornare quando il web search Step 4 trova nuovi IOC confermati da fonti multiple.",
+    "fields": {
+      "name": "Nome esatto del pacchetto npm (case-sensitive)",
+      "versions": "Lista delle versioni specifiche compromesse",
+      "campaign": "Nome breve della campagna/attacco di origine",
+      "discovered": "Data scoperta (ISO YYYY-MM-DD)",
+      "remediation": "Istruzione concreta per rimediare",
+      "references": "URL fonti autorevoli che documentano l'IOC"
+    }
+  },
+  "_last_updated": "2026-04-28",
+  "compromised_packages": [
+    {
+      "name": "axios",
+      "versions": ["1.14.1", "0.30.4"],
+      "campaign": "Axios maintainer compromise (Sapphire Sleet/UNC1069)",
+      "discovered": "2026-03-31",
+      "remediation": "Rollback immediato a 1.14.0 o 0.30.3 o precedenti. Flush npm cache: 'npm cache clean --force'. Cerca node_modules con plain-crypto-js. Ruota credenziali su macchine sviluppatori e CI/CD. Verifica egress verso sfrclak.com e 142.11.206.72.",
+      "references": [
+        "https://www.cisa.gov/news-events/alerts/2026/04/20/supply-chain-compromise-impacts-axios-node-package-manager",
+        "https://www.microsoft.com/en-us/security/blog/2026/04/01/mitigating-the-axios-npm-supply-chain-compromise/",
+        "https://socket.dev/blog/axios-npm-package-compromised",
+        "https://www.elastic.co/security-labs/axios-one-rat-to-rule-them-all"
+      ]
+    },
+    {
+      "name": "plain-crypto-js",
+      "versions": ["4.2.0", "4.2.1"],
+      "campaign": "Axios maintainer compromise (payload delivery)",
+      "discovered": "2026-03-31",
+      "remediation": "Pacchetto interamente malevolo (4.2.1 è payload, 4.2.0 è decoy). Rimuovere completamente. Considerare la macchina come potenzialmente compromessa.",
+      "references": [
+        "https://www.elastic.co/security-labs/axios-one-rat-to-rule-them-all"
+      ]
+    },
+    {
+      "name": "@bitwarden/cli",
+      "versions": ["2026.4.0"],
+      "campaign": "TeamPCP / Shai-Hulud third coming",
+      "discovered": "2026-04-22",
+      "remediation": "Distribuito malevolo per ~1.5h il 22 aprile 2026. Se installato in quella finestra: rimuovere, ruotare credenziali cloud/CI, scan endpoint. Le versioni precedenti e successive sono pulite.",
+      "references": [
+        "https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/"
+      ]
+    },
+    {
+      "name": "chalk",
+      "versions": ["5.6.1"],
+      "campaign": "Popular packages phishing (settembre 2025)",
+      "discovered": "2025-09-08",
+      "remediation": "Rollback a 5.5.0 o precedenti. Versione 5.6.1 conteneva crypto-clipper malware.",
+      "references": [
+        "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+      ]
+    },
+    {
+      "name": "debug",
+      "versions": ["4.4.2"],
+      "campaign": "Popular packages phishing (settembre 2025)",
+      "discovered": "2025-09-08",
+      "remediation": "Rollback a 4.4.1 o precedenti. Stessa campagna di chalk.",
+      "references": [
+        "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised"
+      ]
+    },
+    {
+      "name": "@nx/devkit",
+      "versions": ["20.9.0", "20.10.0", "21.5.0", "21.6.0", "21.7.0"],
+      "campaign": "Nx s1ngularity",
+      "discovered": "2025-08-26",
+      "remediation": "Pacchetti Nx hanno esfiltrato GitHub tokens, secrets e .env. Se installato: ruotare TUTTI i token GitHub, npm tokens, secrets CI, e fare scan di repo private per esposizioni.",
+      "references": [
+        "https://github.com/nrwl/nx/security/advisories/GHSA-cxm3-wv7p-598c",
+        "https://www.wiz.io/blog/s1ngularity-supply-chain-attack",
+        "https://www.stepsecurity.io/blog/supply-chain-security-alert-popular-nx-build-system-package-compromised-with-data-stealing-malware"
+      ]
+    },
+    {
+      "name": "nx",
+      "versions": ["20.9.0", "20.10.0", "21.5.0", "21.6.0", "21.7.0"],
+      "campaign": "Nx s1ngularity",
+      "discovered": "2025-08-26",
+      "remediation": "Vedi @nx/devkit. Pacchetto principale compromesso nella stessa campagna.",
+      "references": [
+        "https://github.com/nrwl/nx/security/advisories/GHSA-cxm3-wv7p-598c"
+      ]
+    }
+  ],
+  "_known_c2_indicators": [
+    {
+      "domain": "sfrclak.com",
+      "campaign": "Axios compromise",
+      "note": "Verifica logs di rete egress per connessioni a questo dominio."
+    },
+    {
+      "ip": "142.11.206.72",
+      "campaign": "Axios compromise",
+      "note": "C2 IP sulla porta 8000."
+    }
+  ]
+}
